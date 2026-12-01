@@ -5,15 +5,14 @@ import com.sekusarisu.mdpings.core.data.networking.safeCall
 import com.sekusarisu.mdpings.core.domain.util.NetworkError
 import com.sekusarisu.mdpings.core.domain.util.Result
 import com.sekusarisu.mdpings.core.domain.util.map
+import com.sekusarisu.mdpings.vpings.data.mappers.toDashboardServer
 import com.sekusarisu.mdpings.vpings.data.mappers.toIpAPI
 import com.sekusarisu.mdpings.vpings.data.mappers.toLoginData
 import com.sekusarisu.mdpings.vpings.data.mappers.toMonitor
-import com.sekusarisu.mdpings.vpings.data.mappers.toServer
 import com.sekusarisu.mdpings.vpings.data.networking.dto.DashboardServersResponsesDto
 import com.sekusarisu.mdpings.vpings.data.networking.dto.IpAPIDto
 import com.sekusarisu.mdpings.vpings.data.networking.dto.LoginResponsesDto
 import com.sekusarisu.mdpings.vpings.data.networking.dto.MonitorsResponsesDto
-import com.sekusarisu.mdpings.vpings.data.networking.dto.ServersResponsesDto
 import com.sekusarisu.mdpings.vpings.domain.IpAPI
 import com.sekusarisu.mdpings.vpings.domain.LoginData
 import com.sekusarisu.mdpings.vpings.domain.LoginRequestData
@@ -74,34 +73,34 @@ class RemoteServerDataSource(
     }
 
     override suspend fun getServers(apiUrl: String, token: String): Result<List<Server>, NetworkError> {
-        return safeCall<ServersResponsesDto> {
+        return safeCall<DashboardServersResponsesDto> {
             httpClient.get(
                 urlString = constructUrl(
                     baseURL = apiUrl,
-                    url = "/api/v1/server/details"
+                    url = "/api/v1/server"
                 )
             ) {
-                header("Authorization", token)
+                header("Authorization", "Bearer $token")
             }
         }.map { response ->
-            response.result
+            response.data
                 .sortedBy { it.id }
-                .map { it.toServer() }
+                .map { it.toDashboardServer() }
         }
     }
 
     override suspend fun getSingleServer(apiUrl: String, token: String, serverId: String): Result<Server, NetworkError> {
-        return safeCall<ServersResponsesDto> {
+        return safeCall<DashboardServersResponsesDto> {
             httpClient.get(
                 urlString = constructUrl(
                     baseURL = apiUrl,
-                    url = "/api/v1/server/details?id=${serverId}"
+                    url = "/api/v1/server?id=${serverId}"
                 )
             ) {
-                header("Authorization", token)
+                header("Authorization", "Bearer $token")
             }
         }.map { response ->
-            response.result.first().toServer()
+            response.data.first().toDashboardServer()
         }
     }
 
@@ -112,7 +111,9 @@ class RemoteServerDataSource(
                     baseURL = apiUrl,
                     url = "/api/v1/service/$serverId"
                 )
-            )
+            ) {
+                header("Authorization", "Bearer $token")
+            }
         }.map { response ->
             response.data
                 ?.sortedBy { it.monitorId }
