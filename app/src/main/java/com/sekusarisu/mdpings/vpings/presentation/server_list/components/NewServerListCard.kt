@@ -13,7 +13,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.ShapeDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -50,8 +50,8 @@ fun NewServerListCard(
                 }
             },
             modifier = modifier.wrapContentHeight(),
-            shape = ShapeDefaults.Medium,
-            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainer),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLow),
 //            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {
             ServerTitleBlock(
@@ -93,7 +93,7 @@ fun NewServerListCard(
     } else {
         Card(
             modifier = modifier.wrapContentHeight(),
-            shape = ShapeDefaults.Medium,
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer),
 //            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {

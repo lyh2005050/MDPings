@@ -49,12 +49,12 @@ enum class ThemeMode {
 
 @Serializable
 enum class ThemeSeedColor {
-    RED, GREEN, BLUE, YELLOW
+    RED, GREEN, BLUE, YELLOW, PINK
 }
 
 @Serializable
 data class ThemeConfig(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val themeSeedColor: ThemeSeedColor = ThemeSeedColor.BLUE,
+    val themeSeedColor: ThemeSeedColor = ThemeSeedColor.PINK,
     val isDynamicColor: Boolean = true
 )

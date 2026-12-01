@@ -120,6 +120,7 @@
     <string name="app_settings_visual_theme_color_green">Green</string>
     <string name="app_settings_visual_theme_color_blue">Blue</string>
     <string name="app_settings_visual_theme_color_yellow">Yellow</string>
+    <string name="app_settings_visual_theme_color_pink">Pink</string>
     <string name="app_settings_visual_language_title">Interface Language</string>
     <string name="app_settings_visual_language_content">Change interface language</string>
 

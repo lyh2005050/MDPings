@@ -120,6 +120,7 @@
     <string name="app_settings_visual_theme_color_green">绿</string>
     <string name="app_settings_visual_theme_color_blue">蓝</string>
     <string name="app_settings_visual_theme_color_yellow">黄</string>
+    <string name="app_settings_visual_theme_color_pink">粉</string>
     <string name="app_settings_visual_language_title">界面语言</string>
     <string name="app_settings_visual_language_content">更改界面语言</string>
 

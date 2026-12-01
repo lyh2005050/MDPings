@@ -119,24 +119,28 @@ fun MDPingsTheme(
             ThemeSeedColor.YELLOW -> darkColorSchemeYellow()
             ThemeSeedColor.BLUE -> darkColorSchemeBlue()
             ThemeSeedColor.RED -> darkColorSchemeRed()
+            ThemeSeedColor.PINK -> darkColorSchemePink()
         }
         themeConfig.themeMode == ThemeMode.LIGHT -> when (themeConfig.themeSeedColor) {
             ThemeSeedColor.GREEN -> lightColorSchemeGreen()
             ThemeSeedColor.YELLOW -> lightColorSchemeYellow()
             ThemeSeedColor.BLUE -> lightColorSchemeBlue()
             ThemeSeedColor.RED -> lightColorSchemeRed()
+            ThemeSeedColor.PINK -> lightColorSchemePink()
         }
         themeConfig.themeMode == ThemeMode.SYSTEM && isDarkTheme -> when (themeConfig.themeSeedColor) {
             ThemeSeedColor.GREEN -> darkColorSchemeGreen()
             ThemeSeedColor.YELLOW -> darkColorSchemeYellow()
             ThemeSeedColor.BLUE -> darkColorSchemeBlue()
             ThemeSeedColor.RED -> darkColorSchemeRed()
+            ThemeSeedColor.PINK -> darkColorSchemePink()
         }
         else -> when (themeConfig.themeSeedColor) {
             ThemeSeedColor.GREEN -> lightColorSchemeGreen()
             ThemeSeedColor.YELLOW -> lightColorSchemeYellow()
             ThemeSeedColor.BLUE -> lightColorSchemeBlue()
             ThemeSeedColor.RED -> lightColorSchemeRed()
+            ThemeSeedColor.PINK -> lightColorSchemePink()
         }
     }
 

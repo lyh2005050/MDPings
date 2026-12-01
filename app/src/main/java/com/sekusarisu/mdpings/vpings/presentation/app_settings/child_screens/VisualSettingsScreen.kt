@@ -98,7 +98,8 @@ fun VisualSettingsScreen(
                             stringResource(R.string.app_settings_visual_theme_color_red),
                             stringResource(R.string.app_settings_visual_theme_color_green),
                             stringResource(R.string.app_settings_visual_theme_color_blue),
-                            stringResource(R.string.app_settings_visual_theme_color_yellow)
+                            stringResource(R.string.app_settings_visual_theme_color_yellow),
+                            stringResource(R.string.app_settings_visual_theme_color_pink)
                         ).forEachIndexed { index, colorString ->
                             Row(
                                 modifier = Modifier
