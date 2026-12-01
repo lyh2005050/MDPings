@@ -16,6 +16,10 @@ fun constructWSUrl(baseURL: String, url: String): String {
 
     val cleanBaseUrl = baseURL.trimEnd('/')
     val cleanUrl = url.trimStart('/')
-    val wsBaseUrl = cleanBaseUrl.replace("https://", "wss://")
+    val wsBaseUrl = when {
+        cleanBaseUrl.startsWith("https://") -> cleanBaseUrl.replace("https://", "wss://")
+        cleanBaseUrl.startsWith("http://") -> cleanBaseUrl.replace("http://", "ws://")
+        else -> cleanBaseUrl
+    }
     return "$wsBaseUrl/$cleanUrl"
 }
