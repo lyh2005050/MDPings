@@ -8,12 +8,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.sekusarisu.mdpings.R
 
-// 圆润可爱字体：站酷快乐体（ZCOOL KuaiLe，SIL OFL 1.1，可免费商用）
-// 字体文件：res/font/zcool_kuaile.ttf，许可证：res/font/OFL.txt
+// 霞鹜文楷 GB Lite（LXGW WenKai GB Lite，SIL OFL 1.1，可免费商用）
+// 字体文件：res/font/lxgw_wenkai.ttf，许可证：assets/fonts/OFL.txt
 val CuteFontFamily = FontFamily(
-    Font(R.font.zcool_kuaile, FontWeight.Normal),
-    Font(R.font.zcool_kuaile, FontWeight.Medium),
-    Font(R.font.zcool_kuaile, FontWeight.Bold)
+    Font(R.font.lxgw_wenkai, FontWeight.Normal),
+    Font(R.font.lxgw_wenkai, FontWeight.Medium),
+    Font(R.font.lxgw_wenkai, FontWeight.Bold)
 )
 
 // Set of Material typography styles to start with

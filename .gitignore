@@ -16,3 +16,7 @@ local.properties
 dev.md
 .claude
 .kotlin/
+dist/
+*.jks
+*.keystore
+keystore.jks
